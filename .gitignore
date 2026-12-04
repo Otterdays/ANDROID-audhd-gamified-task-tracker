@@ -1,0 +1,63 @@
+# Secrets, keys, tokens
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.p8
+*.p12
+*.pfx
+*.jks
+*.keystore
+keystore.properties
+key.properties
+secrets.*
+*.token
+token.json
+credentials*.json
+client_secret*.json
+service-account*.json
+google-services.json
+
+# Android / Gradle / Kotlin build output
+build/
+out/
+*.apk
+*.aab
+*.ap_
+*.dex
+*.class
+.externalNativeBuild/
+.cxx/
+captures/
+local.properties
+
+# Caches and logs
+.gradle/
+.kotlin/
+.cache/
+__pycache__/
+*.py[cod]
+*.log
+*.hprof
+
+# Dependency folders
+node_modules/
+.venv/
+venv/
+
+# OS junk
+.DS_Store
+Thumbs.db
+Desktop.ini
+.directory
+.Trash-*/
+
+# Editors and local tool settings
+.idea/
+*.iml
+.vscode/
+*.swp
+*.swo
+*~
+.claude/settings.local.json
