@@ -26,7 +26,7 @@ Actions:
 - Don't rely on color alone; use text, icons, shape, state, pattern.
 - No neon/flashing; no low-contrast gray; no colored-only error/success.
 - Support high contrast; user theme selection.
-- Consider avoiding pure black on pure white? Not required; test.
+- Avoid pure black on pure white glare: the **Quiet Wayfinder Timetable** design language specifies matte Warm Stone light (`#F5F4EE`) and Deep Pine-Slate dark (`#151918`) grounds plus High-Contrast and Calm Mode overrides; see [DESIGN.md](../DESIGN.md) and [design language and UI specification](09-design-language-and-ui-spec.md). Token contrast ratios are calculated hypotheses and must still be tested on device.
 
 ### Font scaling and text
 
@@ -38,7 +38,7 @@ Android:
 - WCAG 1.4.4 Resize Text; 1.4.10 Reflow; 1.4.12 Text Spacing.
 - Support large fonts; no overlapping; no horizontal scrolling for body; labels wrap.
 - No images of text; no icons-only without text/accessibility label.
-- Support readable fonts; no excessive all-caps.
+- Support readable fonts; no excessive all-caps. Planned primary UI typeface is **Atkinson Hyperlegible Next** with system **Roboto** fallback and tabular numerals (`tnum`) for times and durations; see [design language and UI specification](09-design-language-and-ui-spec.md). Validate readability across `1.0x`–`2.0x` Android font scaling.
 - Let users choose app font scale in addition to system? Nice; not required.
 - Support RTL and language; not necessarily MVP but don't block.
 

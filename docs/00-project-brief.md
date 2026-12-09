@@ -1,6 +1,6 @@
 # Project brief
 
-Status: design docs / project start (2026-12-03)
+Status: native Android MVP alpha implemented alongside design docs (initial brief 2026-12-03; updated 2026-12-09). Provisional MVP brand/launcher name: **Waymark** (pending trademark/Play Store check). All requirements remain untested hypotheses until user research and accessibility testing are completed.
 
 ## Problem
 

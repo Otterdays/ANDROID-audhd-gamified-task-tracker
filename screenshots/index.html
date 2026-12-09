@@ -1,0 +1,435 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Waymark — Headless Screenshot Gallery</title>
+  <style>
+    :root {
+      --bg: #F5F4EE;
+      --card: #FCFBF7;
+      --rail: #E9E8DF;
+      --ink: #1B211F;
+      --muted: #47524D;
+      --border: #DCDCD1;
+      --pine: #1E5A46;
+      --pine-bg: #CFE5D9;
+      --ochre: #854D0E;
+      --ochre-bg: #F4E4CB;
+      --clay: #9E3B2E;
+      --clay-bg: #F7E0DD;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      padding: 24px;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: system-ui, -apple-system, sans-serif;
+      line-height: 1.45;
+    }
+    header {
+      max-width: 1400px;
+      margin: 0 auto 28px;
+      padding-bottom: 16px;
+      border-bottom: 1px solid var(--border);
+    }
+    h1 { margin: 0 0 6px; font-size: 1.5rem; }
+    h2 { margin: 24px 0 14px; font-size: 1.15rem; color: var(--pine); }
+    section { max-width: 1400px; margin: 0 auto 32px; }
+    .summary { color: var(--muted); font-size: 0.95rem; margin: 0; }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
+      gap: 18px;
+    }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .card-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 8px;
+    }
+    .card-head h3 { margin: 0; font-size: 0.98rem; }
+    .meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      font-size: 0.78rem;
+      color: var(--muted);
+    }
+    .meta span {
+      background: var(--rail);
+      padding: 2px 7px;
+      border-radius: 6px;
+    }
+    .badge {
+      font-size: 0.74rem;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 6px;
+      flex-shrink: 0;
+    }
+    .badge-pass { background: var(--pine-bg); color: var(--pine); }
+    .badge-warn { background: var(--ochre-bg); color: var(--ochre); }
+    .badge-fail { background: var(--clay-bg); color: var(--clay); }
+    img {
+      width: 100%;
+      height: auto;
+      display: block;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      background: #fff;
+    }
+    .warnings {
+      margin: 0;
+      padding-left: 18px;
+      color: var(--ochre);
+      font-size: 0.82rem;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>Waymark — Headless Screenshot &amp; Verification Gallery</h1>
+    <p class="summary">
+      Suite: <strong>all</strong> ·
+      Total: <strong>18</strong> ·
+      Pass: <strong>18</strong> ·
+      Warn: <strong>0</strong> ·
+      Fail: <strong>0</strong>
+    </p>
+  </header>
+  <section><h2>Promotion Captures (8)</h2><div class="grid">
+                <article class="card">
+                  <div class="card-head">
+                    <h3>Today — Quiet Wayfinder Light</h3>
+                    <span class="badge badge-pass">PASS</span>
+                  </div>
+                  <div class="meta">
+                    <span>Quiet Light</span>
+                    <span>1.0x font</span>
+                    <span>LTR</span>
+                    <span>824×1830 px (164.3 KB)</span>
+                  </div>
+                  <a href="promo/promo_01_today_light.png" target="_blank" rel="noopener">
+                    <img src="promo/promo_01_today_light.png" alt="Today — Quiet Wayfinder Light" loading="lazy" />
+                  </a>
+                  
+                </article>
+                
+
+                <article class="card">
+                  <div class="card-head">
+                    <h3>Today — Deep Pine-Slate Dark</h3>
+                    <span class="badge badge-pass">PASS</span>
+                  </div>
+                  <div class="meta">
+                    <span>Quiet Dark</span>
+                    <span>1.0x font</span>
+                    <span>LTR</span>
+                    <span>824×1830 px (161.8 KB)</span>
+                  </div>
+                  <a href="promo/promo_02_today_dark.png" target="_blank" rel="noopener">
+                    <img src="promo/promo_02_today_dark.png" alt="Today — Deep Pine-Slate Dark" loading="lazy" />
+                  </a>
+                  
+                </article>
+                
+
+                <article class="card">
+                  <div class="card-head">
+                    <h3>One-Thing-at-a-Time Focus Mode</h3>
+                    <span class="badge badge-pass">PASS</span>
+                  </div>
+                  <div class="meta">
+                    <span>Quiet Light</span>
+                    <span>1.0x font</span>
+                    <span>LTR</span>
+                    <span>824×1830 px (102.2 KB)</span>
+                  </div>
+                  <a href="promo/promo_03_one_thing_focus.png" target="_blank" rel="noopener">
+                    <img src="promo/promo_03_one_thing_focus.png" alt="One-Thing-at-a-Time Focus Mode" loading="lazy" />
+                  </a>
+                  
+                </article>
+                
+
+                <article class="card">
+                  <div class="card-head">
+                    <h3>Task Detail &amp; Subtask Breakdown</h3>
+                    <span class="badge badge-pass">PASS</span>
+                  </div>
+                  <div class="meta">
+                    <span>Quiet Light</span>
+                    <span>1.0x font</span>
+                    <span>LTR</span>
+                    <span>824×1830 px (129.2 KB)</span>
+                  </div>
+                  <a href="promo/promo_04_task_detail.png" target="_blank" rel="noopener">
+                    <img src="promo/promo_04_task_detail.png" alt="Task Detail &amp; Subtask Breakdown" loading="lazy" />
+                  </a>
+                  
+                </article>
+                
+
+                <article class="card">
+                  <div class="card-head">
+                    <h3>Repeatable Routines &amp; Plan B</h3>
+                    <span class="badge badge-pass">PASS</span>
+                  </div>
+                  <div class="meta">
+                    <span>Quiet Light</span>
+                    <span>1.0x font</span>
+                    <span>LTR</span>
+                    <span>824×1830 px (143.5 KB)</span>
+                  </div>
+                  <a href="promo/promo_05_routines_plan_b.png" target="_blank" rel="noopener">
+                    <img src="promo/promo_05_routines_plan_b.png" alt="Repeatable Routines &amp; Plan B" loading="lazy" />
+                  </a>
+                  
+                </article>
+                
+
+                <article class="card">
+                  <div class="card-head">
+                    <h3>Optional Effort &amp; Progress</h3>
+                    <span class="badge badge-pass">PASS</span>
+                  </div>
+                  <div class="meta">
+                    <span>Quiet Light</span>
+                    <span>1.0x font</span>
+                    <span>LTR</span>
+                    <span>824×1830 px (160.0 KB)</span>
+                  </div>
+                  <a href="promo/promo_06_progress_effort.png" target="_blank" rel="noopener">
+                    <img src="promo/promo_06_progress_effort.png" alt="Optional Effort &amp; Progress" loading="lazy" />
+                  </a>
+                  
+                </article>
+                
+
+                <article class="card">
+                  <div class="card-head">
+                    <h3>Shame-Free Rest Day</h3>
+                    <span class="badge badge-pass">PASS</span>
+                  </div>
+                  <div class="meta">
+                    <span>Quiet Light</span>
+                    <span>1.0x font</span>
+                    <span>LTR</span>
+                    <span>824×1830 px (64.2 KB)</span>
+                  </div>
+                  <a href="promo/promo_07_rest_day.png" target="_blank" rel="noopener">
+                    <img src="promo/promo_07_rest_day.png" alt="Shame-Free Rest Day" loading="lazy" />
+                  </a>
+                  
+                </article>
+                
+
+                <article class="card">
+                  <div class="card-head">
+                    <h3>Sensory &amp; Accessibility Settings</h3>
+                    <span class="badge badge-pass">PASS</span>
+                  </div>
+                  <div class="meta">
+                    <span>Quiet Light</span>
+                    <span>1.0x font</span>
+                    <span>LTR</span>
+                    <span>824×1830 px (208.0 KB)</span>
+                  </div>
+                  <a href="promo/promo_08_settings_sensory.png" target="_blank" rel="noopener">
+                    <img src="promo/promo_08_settings_sensory.png" alt="Sensory &amp; Accessibility Settings" loading="lazy" />
+                  </a>
+                  
+                </article>
+                </div></section><section><h2>Visual &amp; Accessibility Verification (10)</h2><div class="grid">
+                <article class="card">
+                  <div class="card-head">
+                    <h3>Verify — High-Contrast Light</h3>
+                    <span class="badge badge-pass">PASS</span>
+                  </div>
+                  <div class="meta">
+                    <span>High-Contrast Light</span>
+                    <span>1.0x font</span>
+                    <span>LTR</span>
+                    <span>824×1830 px (166.0 KB)</span>
+                  </div>
+                  <a href="verify/verify_01_high_contrast_light.png" target="_blank" rel="noopener">
+                    <img src="verify/verify_01_high_contrast_light.png" alt="Verify — High-Contrast Light" loading="lazy" />
+                  </a>
+                  
+                </article>
+                
+
+                <article class="card">
+                  <div class="card-head">
+                    <h3>Verify — High-Contrast Dark</h3>
+                    <span class="badge badge-pass">PASS</span>
+                  </div>
+                  <div class="meta">
+                    <span>High-Contrast Dark</span>
+                    <span>1.0x font</span>
+                    <span>LTR</span>
+                    <span>824×1830 px (164.4 KB)</span>
+                  </div>
+                  <a href="verify/verify_02_high_contrast_dark.png" target="_blank" rel="noopener">
+                    <img src="verify/verify_02_high_contrast_dark.png" alt="Verify — High-Contrast Dark" loading="lazy" />
+                  </a>
+                  
+                </article>
+                
+
+                <article class="card">
+                  <div class="card-head">
+                    <h3>Verify — Calm Mode &amp; Rewards Off (3-Tab Bar)</h3>
+                    <span class="badge badge-pass">PASS</span>
+                  </div>
+                  <div class="meta">
+                    <span>Calm Mode (Light)</span>
+                    <span>1.0x font</span>
+                    <span>LTR</span>
+                    <span>824×1830 px (160.8 KB)</span>
+                  </div>
+                  <a href="verify/verify_03_calm_mode_rewards_off.png" target="_blank" rel="noopener">
+                    <img src="verify/verify_03_calm_mode_rewards_off.png" alt="Verify — Calm Mode &amp; Rewards Off (3-Tab Bar)" loading="lazy" />
+                  </a>
+                  
+                </article>
+                
+
+                <article class="card">
+                  <div class="card-head">
+                    <h3>Verify — 1.5x Font Scale Reflow</h3>
+                    <span class="badge badge-pass">PASS</span>
+                  </div>
+                  <div class="meta">
+                    <span>Quiet Light</span>
+                    <span>1.5x font</span>
+                    <span>LTR</span>
+                    <span>824×1830 px (170.5 KB)</span>
+                  </div>
+                  <a href="verify/verify_04_font_scale_150.png" target="_blank" rel="noopener">
+                    <img src="verify/verify_04_font_scale_150.png" alt="Verify — 1.5x Font Scale Reflow" loading="lazy" />
+                  </a>
+                  
+                </article>
+                
+
+                <article class="card">
+                  <div class="card-head">
+                    <h3>Verify — 2.0x Font Scale Reflow</h3>
+                    <span class="badge badge-pass">PASS</span>
+                  </div>
+                  <div class="meta">
+                    <span>Quiet Light</span>
+                    <span>2.0x font</span>
+                    <span>LTR</span>
+                    <span>824×1830 px (172.9 KB)</span>
+                  </div>
+                  <a href="verify/verify_05_font_scale_200.png" target="_blank" rel="noopener">
+                    <img src="verify/verify_05_font_scale_200.png" alt="Verify — 2.0x Font Scale Reflow" loading="lazy" />
+                  </a>
+                  
+                </article>
+                
+
+                <article class="card">
+                  <div class="card-head">
+                    <h3>Verify — RTL Layout Direction</h3>
+                    <span class="badge badge-pass">PASS</span>
+                  </div>
+                  <div class="meta">
+                    <span>Quiet Light</span>
+                    <span>1.0x font</span>
+                    <span>RTL</span>
+                    <span>824×1830 px (164.5 KB)</span>
+                  </div>
+                  <a href="verify/verify_06_rtl_today.png" target="_blank" rel="noopener">
+                    <img src="verify/verify_06_rtl_today.png" alt="Verify — RTL Layout Direction" loading="lazy" />
+                  </a>
+                  
+                </article>
+                
+
+                <article class="card">
+                  <div class="card-head">
+                    <h3>Verify — Welcome Back Fresh Start &amp; Low-Energy Cap</h3>
+                    <span class="badge badge-pass">PASS</span>
+                  </div>
+                  <div class="meta">
+                    <span>Quiet Light</span>
+                    <span>1.0x font</span>
+                    <span>LTR</span>
+                    <span>824×1830 px (155.8 KB)</span>
+                  </div>
+                  <a href="verify/verify_07_welcome_back_low_energy.png" target="_blank" rel="noopener">
+                    <img src="verify/verify_07_welcome_back_low_energy.png" alt="Verify — Welcome Back Fresh Start &amp; Low-Energy Cap" loading="lazy" />
+                  </a>
+                  
+                </article>
+                
+
+                <article class="card">
+                  <div class="card-head">
+                    <h3>Verify — Fast Capture Sheet</h3>
+                    <span class="badge badge-pass">PASS</span>
+                  </div>
+                  <div class="meta">
+                    <span>Quiet Light</span>
+                    <span>1.0x font</span>
+                    <span>LTR</span>
+                    <span>824×1830 px (129.8 KB)</span>
+                  </div>
+                  <a href="verify/verify_08_quick_capture_sheet.png" target="_blank" rel="noopener">
+                    <img src="verify/verify_08_quick_capture_sheet.png" alt="Verify — Fast Capture Sheet" loading="lazy" />
+                  </a>
+                  
+                </article>
+                
+
+                <article class="card">
+                  <div class="card-head">
+                    <h3>Verify — I&#x27;m Stuck Escape Sheet</h3>
+                    <span class="badge badge-pass">PASS</span>
+                  </div>
+                  <div class="meta">
+                    <span>Quiet Light</span>
+                    <span>1.0x font</span>
+                    <span>LTR</span>
+                    <span>824×1830 px (132.8 KB)</span>
+                  </div>
+                  <a href="verify/verify_09_stuck_help_sheet.png" target="_blank" rel="noopener">
+                    <img src="verify/verify_09_stuck_help_sheet.png" alt="Verify — I&#x27;m Stuck Escape Sheet" loading="lazy" />
+                  </a>
+                  
+                </article>
+                
+
+                <article class="card">
+                  <div class="card-head">
+                    <h3>Verify — Expanded Tablet NavigationRail</h3>
+                    <span class="badge badge-pass">PASS</span>
+                  </div>
+                  <div class="meta">
+                    <span>Quiet Light</span>
+                    <span>1.0x font</span>
+                    <span>LTR</span>
+                    <span>1800×1280 px (151.5 KB)</span>
+                  </div>
+                  <a href="verify/verify_10_tablet_navigation_rail.png" target="_blank" rel="noopener">
+                    <img src="verify/verify_10_tablet_navigation_rail.png" alt="Verify — Expanded Tablet NavigationRail" loading="lazy" />
+                  </a>
+                  
+                </article>
+                </div></section>
+</body>
+</html>

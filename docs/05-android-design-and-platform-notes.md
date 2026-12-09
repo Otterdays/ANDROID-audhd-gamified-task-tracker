@@ -1,29 +1,29 @@
 # Android design and platform notes
 
-These are design-time notes, not implementation claims. The repository is currently empty; no Android code has been written. Confirm current Android SDK, Gradle, Kotlin, Jetpack Compose, Material 3, and library versions at implementation time. Do not invent API levels or features. Sources for accessibility are in [accessibility doc](04-accessibility-and-sensory-design.md) and [research sources](01-research-sources.md).
+Status: native Android MVP alpha implemented in `app/` (2026-12-09), paired with design notes. Do not invent API levels or features; manual device/emulator visual and accessibility testing is still required before making any conformance claims. Sources for accessibility are in [accessibility doc](04-accessibility-and-sensory-design.md) and [research sources](01-research-sources.md). For visual tokens, adaptive layout, typography, and detailed screen blueprints, see [DESIGN.md](../DESIGN.md) and [design language and UI specification](09-design-language-and-ui-spec.md).
 
-## Platform recommendation
+## Platform decision
 
-- **Android app** (not just web/PWA).
-- **Kotlin** + **Jetpack Compose** + **Material 3** recommended. Compose/Material components can provide accessible defaults; custom components need semantics. Not a hard requirement in design docs.
-- Target current stable Android SDK; support older devices where feasible; verify `minSdk` later.
-- Offline-first local storage recommended for core tasks; exact database choice later (e.g., Room) not decided.
-- No network requirement for MVP task tracking.
+- **Native Android app** (not web/PWA).
+- **Kotlin `2.5.0`** + **Jetpack Compose (`compose-bom:2026.09.00`)** + **Material 3** (`material3`, `material3-window-size-class`, `material-icons-extended`), built with Gradle `9.9.3` and AGP `9.5.3`. Compose/Material components provide accessible defaults; custom components implement explicit semantics and `customActions`.
+- **Android SDK:** `minSdk = 26` (Android 8.0, native Notification Channels, adaptive icons, `ValueAnimator.areAnimatorsEnabled()`), `compileSdk = 37`, `targetSdk = 37`.
+- **Offline-first local storage:** atomic local JSON persistence (`LocalJsonAppStore` via `kotlinx.serialization.json`) behind `AppStateStore`, with export (preview, clipboard copy, save to file) and full local wipe (`android:allowBackup="false"`). Room migration remains optional behind `AppStateStore` post-MVP.
+- **No network requirement or permission:** `AndroidManifest.xml` declares zero network permissions and only opt-in `POST_NOTIFICATIONS` (requested at runtime only when a user enables reminders).
 - No clinical data collection in MVP.
 
 ## UI architecture
 
-Keep task tracking independent of rewards. Suggested separation:
+Task tracking stays strictly independent of rewards:
 
-- **Domain:** tasks, subtasks, routines, schedules, reminders, energy/capacity, reward events, settings.
-- **Data:** local persistence; sync optional later; no sensitive data unnecessary.
-- **Reward layer:** reads completion events; produces optional rewards; can be disabled; doesn't mutate tasks.
-- **Notifications:** scheduled reminders; Android notification channels; user controls.
-- **Accessibility/sensory settings:** app-level persisted settings; respects Android system settings.
-
-No implementation yet.
+- **Domain (`domain/model/Models.kt`):** tasks, subtasks, routines, schedules, opt-in reminders, energy check-ins, effort events, sensory settings.
+- **Data (`data/LocalAppStore.kt`):** atomic local persistence behind `AppStateStore`; sync optional post-MVP; no sensitive data unnecessary.
+- **Reward layer (`rewards/RewardEngine.kt`):** read-only interpreter of `EffortEvent` history (`OFF` / `MINIMAL` / `LIGHT`), deduplicated per day/entity for harmless repeated toggling, never mutates tasks.
+- **Notifications (`notifications/ReminderManager.kt`):** opt-in silent-by-default reminders on `task_reminders` and `routine_reminders` channels via `AlarmManager.setWindow` (~5-minute window), respecting Rest Days, Quiet Hours, DND, and lock-screen privacy.
+- **UI & State (`ui/TaskTrackerViewModel.kt`, `ui/TaskTrackerApp.kt`, `ui/screens/`):** `ViewModel`-retained `TaskTrackerController` and 7 adaptive Compose screens honoring persisted sensory/accessibility settings plus Android system settings.
 
 ## Screens (design-level)
+
+Detailed layouts, Material 3 component mappings, Proportional Time-Strip behavior, and state blueprints for these 7 screens live in [design language and UI specification](09-design-language-and-ui-spec.md).
 
 ### Capture
 
@@ -113,11 +113,12 @@ Rewards should be local; no server needed; no randomness; no monetary; no social
 
 ## Android testing checklist
 
-- TalkBack; Switch Access; keyboard; Voice Access; Switch access; large fonts; contrast; dark mode; RTL; reduced motion; no animations; no sound; no haptics; offline; notification off; screen sizes; landscape; no crashes; no data loss; no shame.
+- Automated headless visual & semantics pass: `./tools/render_screenshots.sh` (Robolectric `4.18.1` Native Graphics + Compose UI Test renders 18 promo & verification PNGs across Light, Dark, High-Contrast, Calm Mode, `1.5x`/`2.0x` font scales, RTL, bottom sheets, and Expanded tablet `NavigationRail`, while checking non-blank output, zero banned shame copy, and `>=48dp` touch targets).
+- Manual device/emulator verification still required: TalkBack; Switch Access; keyboard; Voice Access; large fonts; contrast; dark mode; RTL; reduced motion; no animations; no sound; no haptics; offline; notification off; screen sizes; landscape; no crashes; no data loss; no shame.
 - Android Accessibility Scanner; Compose tests; UI tests; screenshot; contrast; semantic inspection; user testing.
 - No reliance solely on automated testing.
 - Test reward system separately from task completion.
 
-## Open technical questions
+## Remaining technical validation & post-MVP items
 
-See [open questions](08-open-questions-and-validation.md). Not decided: exact Android SDK, Compose/Material version, local DB, backup/sync, notification scheduling implementation, reminder exactness, widgets, app links, internationalization scope, accessibility statement, store listing, clinical review, privacy policy, analytics (probably none), backup, encryption. 
+See [open questions and validation](08-open-questions-and-validation.md) for locked MVP executive decisions. Still pending before public release or deferred post-MVP: on-device/emulator visual and accessibility verification (TalkBack, Switch Access, Voice Access, 200% font scale, Accessibility Scanner, Compose UI/semantics tests), boot-reschedule receiver polish, plain-language privacy policy, honest Accessibility Statement, store listing trademark verification for **Waymark**, optional Room/DataStore swap behind `AppStateStore`, optional sync/backup encryption, widgets, and localization/i18n breadth.

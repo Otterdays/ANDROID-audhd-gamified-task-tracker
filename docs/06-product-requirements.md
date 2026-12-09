@@ -1,6 +1,6 @@
 # Product requirements
 
-Status: draft design requirements, not implemented. MVP scope in [project brief](00-project-brief.md). Requirements are testable hypotheses; validate with neurodivergent users and accessibility testing. No clinical claims.
+Status: native Android MVP alpha implemented in `app/` (2026-12-09); requirements remain testable hypotheses until validated with neurodivergent users and manual accessibility testing. MVP scope in [project brief](00-project-brief.md) and executive decisions in [open questions and validation](08-open-questions-and-validation.md). No clinical claims.
 
 ## Requirement categories
 
@@ -149,3 +149,4 @@ A minimal MVP is acceptable if:
 - Accessibility: AR, Android, WCAG; `docs/04`.
 - Evidence limits: `docs/01`, `docs/07`, `docs/08`.
 - Android: `docs/05`.
+- Visual design language & UI spec: `DESIGN.md`, `docs/09`.
