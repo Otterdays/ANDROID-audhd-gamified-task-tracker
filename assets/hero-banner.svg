@@ -1,0 +1,106 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 380" width="1200" height="380" role="img" aria-label="Waymark — Quiet Wayfinder Timetable hero banner">
+  <defs>
+    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#131817"/>
+      <stop offset="52%" stop-color="#1B2220"/>
+      <stop offset="100%" stop-color="#141918"/>
+    </linearGradient>
+    <radialGradient id="glowPine" cx="18%" cy="22%" r="55%">
+      <stop offset="0%" stop-color="#1E5A46" stop-opacity="0.48"/>
+      <stop offset="100%" stop-color="#1E5A46" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="glowOchre" cx="84%" cy="76%" r="48%">
+      <stop offset="0%" stop-color="#854D0E" stop-opacity="0.32"/>
+      <stop offset="100%" stop-color="#854D0E" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="glowSlate" cx="76%" cy="20%" r="40%">
+      <stop offset="0%" stop-color="#2F5168" stop-opacity="0.28"/>
+      <stop offset="100%" stop-color="#2F5168" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="topRail" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#8FD1B5"/>
+      <stop offset="52%" stop-color="#E8BA72"/>
+      <stop offset="100%" stop-color="#9AC4DE"/>
+    </linearGradient>
+    <pattern id="gridDots" width="32" height="32" patternUnits="userSpaceOnUse">
+      <circle cx="2" cy="2" r="1.1" fill="#B2BCB7" fill-opacity="0.12"/>
+    </pattern>
+    <clipPath id="cardClip">
+      <rect x="0" y="0" width="1200" height="380" rx="24"/>
+    </clipPath>
+  </defs>
+
+  <g clip-path="url(#cardClip)">
+    <!-- Matte forest-pine-slate ground -->
+    <rect width="1200" height="380" fill="url(#bg)"/>
+    <rect width="1200" height="380" fill="url(#gridDots)"/>
+    <rect width="1200" height="380" fill="url(#glowPine)"/>
+    <rect width="1200" height="380" fill="url(#glowOchre)"/>
+    <rect width="1200" height="380" fill="url(#glowSlate)"/>
+
+    <!-- Subtle top wayfinder accent rail -->
+    <rect x="0" y="0" width="1200" height="4" fill="url(#topRail)"/>
+
+    <!-- Left emblem: Quiet Wayfinder sign & timetable mark -->
+    <g transform="translate(76, 114)">
+      <rect x="0" y="0" width="136" height="136" rx="28" fill="#1D2523" stroke="#8FD1B5" stroke-opacity="0.45" stroke-width="2"/>
+      <!-- Left vertical pine rail -->
+      <rect x="26" y="30" width="8" height="76" rx="4" fill="#8FD1B5"/>
+      <!-- Three calm timetable bars -->
+      <rect x="48" y="34" width="62" height="16" rx="8" fill="#8FD1B5" fill-opacity="0.92"/>
+      <rect x="48" y="60" width="44" height="16" rx="8" fill="#E8BA72" fill-opacity="0.92"/>
+      <rect x="48" y="86" width="54" height="16" rx="8" fill="#9AC4DE" fill-opacity="0.88"/>
+    </g>
+
+    <!-- Primary wordmark & tagline -->
+    <text x="248" y="168" fill="#F4F5F0" font-family="'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="56" font-weight="800" letter-spacing="-1.4">
+      Waymark
+    </text>
+    <text x="250" y="210" fill="#CBD3CE" font-family="'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="21" font-weight="400">
+      Calm, offline-first, shame-free Android task tracker for AUDHD brains.
+    </text>
+
+    <!-- Subtle wayfinding pill chips -->
+    <g transform="translate(250, 240)" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="13" font-weight="600" letter-spacing="0.4">
+      <rect x="0" y="0" width="138" height="32" rx="16" fill="#1C4939" stroke="#8FD1B5" stroke-opacity="0.45"/>
+      <text x="69" y="21" text-anchor="middle" fill="#D6F0E4">OFFLINE-FIRST</text>
+
+      <rect x="150" y="0" width="122" height="32" rx="16" fill="#3B2A12" stroke="#E8BA72" stroke-opacity="0.45"/>
+      <text x="211" y="21" text-anchor="middle" fill="#F7DFB8">ZERO SHAME</text>
+
+      <rect x="284" y="0" width="132" height="32" rx="16" fill="#233C4F" stroke="#9AC4DE" stroke-opacity="0.45"/>
+      <text x="350" y="21" text-anchor="middle" fill="#D7E6F0">MATERIAL 3</text>
+    </g>
+
+    <!-- Right sculptural graphic: Proportional Time-Strip card motif -->
+    <g transform="translate(888, 92)">
+      <rect x="0" y="0" width="236" height="196" rx="20" fill="#1D2321" stroke="#3E4944" stroke-width="1.5"/>
+      <!-- Tiny card header strip -->
+      <rect x="20" y="24" width="96" height="12" rx="6" fill="#E8ECE9" fill-opacity="0.82"/>
+      <rect x="164" y="21" width="52" height="18" rx="9" fill="#4D3310"/>
+      <rect x="174" y="27" width="32" height="6" rx="3" fill="#F7DFB8" fill-opacity="0.9"/>
+
+      <!-- Proportional Time-Strip rail 1 -->
+      <rect x="20" y="58" width="196" height="10" rx="5" fill="#2B3431"/>
+      <rect x="20" y="58" width="76" height="10" rx="5" fill="#8FD1B5"/>
+
+      <!-- Next-step card 1 -->
+      <rect x="20" y="84" width="196" height="30" rx="10" fill="#262E2B"/>
+      <rect x="32" y="96" width="128" height="6" rx="3" fill="#B2BCB7" fill-opacity="0.65"/>
+
+      <!-- Proportional Time-Strip rail 2 (time passed, ochre) -->
+      <rect x="20" y="132" width="196" height="10" rx="5" fill="#2B3431"/>
+      <rect x="20" y="132" width="52" height="10" rx="5" fill="#E8BA72"/>
+
+      <!-- Calm status dots row -->
+      <rect x="20" y="156" width="58" height="22" rx="11" fill="#1C4939"/>
+      <rect x="33" y="164" width="32" height="6" rx="3" fill="#D6F0E4"/>
+      <rect x="88" y="156" width="66" height="22" rx="11" fill="#262E2B"/>
+      <rect x="101" y="164" width="40" height="6" rx="3" fill="#B2BCB7" fill-opacity="0.7"/>
+      <circle cx="198" cy="167" r="10" fill="#234054" stroke="#9AC4DE" stroke-opacity="0.6" stroke-width="1.5"/>
+    </g>
+
+    <!-- Inner hairline border for clean light/dark GitHub framing -->
+    <rect x="1" y="1" width="1198" height="378" rx="23" fill="none" stroke="#FFFFFF" stroke-opacity="0.08" stroke-width="2"/>
+  </g>
+</svg>

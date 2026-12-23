@@ -1,173 +1,219 @@
-# Waymark (AUDHD Gamified Task Tracker)
+<div align="center">
 
-An offline-first Android task tracker with light, optional, shame-free gamification, designed for people with ADHD, autism, or both (often called AUDHD)—and anyone who wants calm, low-friction task tracking.
+<img src="./assets/hero-banner.svg" alt="Waymark — Quiet Wayfinder Timetable hero banner" width="100%" />
 
-- **Goal:** lower cognitive load, help with starting and finishing tasks, and stay sensory-friendly and accessible.
-- **Name:** provisional MVP brand and launcher name **Waymark** (pending trademark and Google Play availability verification; repo placeholder: AUDHD Gamified Task Tracker).
-- **Not medical:** not a medical device, diagnostic tool, treatment, or replacement for professional care.
+# Waymark
 
-## Implemented MVP features (alpha)
+**An offline-first, shame-free Android task tracker with light, optional gamification — designed for ADHD, autism, and AUDHD brains.**
 
-All core candidate MVP capabilities are implemented in the native Android alpha (`app/`) as untested design hypotheses:
+<p align="center">
+  <a href="https://github.com/Otterdays/ANDROID-audhd-gamified-task-tracker/releases"><img src="https://img.shields.io/badge/Version-0.1.0--alpha-1E5A46?style=for-the-badge&labelColor=151918" alt="Version 0.1.0-alpha" /></a>
+  <a href="#tech-stack"><img src="https://img.shields.io/badge/Android-API_26+-2F5168?style=for-the-badge&labelColor=151918&logo=android&logoColor=white" alt="Android API 26+" /></a>
+  <a href="#tech-stack"><img src="https://img.shields.io/badge/Kotlin-2.5.0-1E5A46?style=for-the-badge&labelColor=151918&logo=kotlin&logoColor=white" alt="Kotlin 2.5.0" /></a>
+  <a href="#tech-stack"><img src="https://img.shields.io/badge/Compose-Material_3-854D0E?style=for-the-badge&labelColor=151918&logo=jetpackcompose&logoColor=white" alt="Jetpack Compose Material 3" /></a>
+  <a href="#privacy-and-guardrails"><img src="https://img.shields.io/badge/Network-Offline--First-2F5168?style=for-the-badge&labelColor=151918" alt="Offline-First" /></a>
+  <a href="https://github.com/Otterdays/ANDROID-audhd-gamified-task-tracker/stargazers"><img src="https://img.shields.io/github/stars/Otterdays/ANDROID-audhd-gamified-task-tracker?style=for-the-badge&labelColor=151918&color=854D0E&logo=github&logoColor=white" alt="GitHub Stars" /></a>
+</p>
 
-- **Fast capture** in ≤2 actions with no required fields beyond title, no account, and no setup gate.
-- **Today view** with a humane visible task cap, optional `Low / OK / Good` energy check-in, `One thing` focus mode (no auto-advance, optional pausable timer), collapsible `Later` and `Done` (with `Restore`), and 1-tap `Fresh start` on return after gaps.
-- **Task breakdown** into ordered subtasks (explicit up/down/remove buttons), a "First 2-minute step", Plan B fallback, and an `I'm stuck` sheet.
-- **Time support:** concrete clock anchor pill, **Proportional Time-Strip**, custom `TimePicker`, and opt-in silent Android notification channel reminders (`AlarmManager.setWindow`) with Quiet Hours and lock-screen privacy.
-- **No-penalty choices:** Done, Undo, Restore, Not today, Reschedule, Fresh start, and Rest day.
-- **Simple routines** with starter templates, custom routine creation/removal, Plan B toggle, and optional single daily reminder.
-- **Light optional rewards:** decoupled read-only `RewardEngine` (`Off` / `Minimal` text-only / `Light` points + 5 calm Effort Badges), idempotent step accrual, and 1-tap Calm Mode.
-- **Sensory settings:** Calm Mode, Reduced Motion (honoring Android Remove Animations), sound and haptics off by default, Light/Dark/High-Contrast themes, optional Dynamic Color (off by default), Simple layout, and Atkinson Hyperlegible Next / Roboto font toggle.
-- **Privacy:** local-first offline atomic JSON storage with preview, clipboard copy, save-to-file export, and 1-tap local wipe. Zero network permissions, zero ads, and zero social features.
+<p align="center">
+  <a href="#highlights">Highlights</a> &nbsp;·&nbsp;
+  <a href="#preview">Preview</a> &nbsp;·&nbsp;
+  <a href="#architecture">Architecture</a> &nbsp;·&nbsp;
+  <a href="#quick-start">Quick Start</a> &nbsp;·&nbsp;
+  <a href="#project-structure">Structure</a> &nbsp;·&nbsp;
+  <a href="#documentation">Docs</a>
+</p>
 
-Deliberately excluded: punitive streaks, lost progress, random rewards, loot boxes, leaderboards, and monetary rewards.
+</div>
 
-## Current status
+---
 
-- **Stage:** native Android MVP alpha implemented alongside the design documents, visual design language, and executive product decisions (2026-12-09).
-- **Code:** Kotlin + Jetpack Compose + Material 3 app in `app/` with `TaskTrackerViewModel`, Quiet Wayfinder theme (Light, Dark, High-Contrast, Calm Mode), bundled Atkinson Hyperlegible Next font, offline atomic JSON persistence (`LocalJsonAppStore`), decoupled `RewardEngine`, opt-in silent `AndroidReminderScheduler` + `ReminderReceiver`, TalkBack `customActions`, all 7 core screens, and 11 passing JUnit unit tests.
-- **Validation:** no user research, device visual verification, or manual accessibility testing yet. Requirements and UI choices remain untested hypotheses.
+> [!NOTE]
+> **Provisional name & non-medical scope:** **Waymark** is a provisional MVP brand and launcher name (pending trademark and Google Play availability verification). It is **not** a medical device, diagnostic tool, treatment, or substitute for professional care.
 
-## Install and usage
+## Highlights
+
+Built around the **Quiet Wayfinder Timetable** design system — calm civic signage translated into native Android Material 3 patterns — with zero accounts, zero network permissions, and zero guilt.
+
+| Capability | What It Does |
+| :--- | :--- |
+| **Fast, Low-Friction Capture** | Add a task in at most 2 actions with no required metadata beyond a title, no account, and no setup gate. |
+| **Humane Today & Focus Mode** | Visible task cap, optional `Low` / `OK` / `Good` energy check-in, **One thing** focus mode, collapsible `Later` / `Done` with `Restore`, and 1-tap `Fresh start` after gaps. |
+| **Task Breakdown & Stuck Escape** | Ordered subtasks with explicit up/down/remove buttons, a concrete **First 2-minute step**, Plan B fallbacks, and an **I'm stuck** sheet. |
+| **Concrete Spatial Time** | Clock anchor pill, **Proportional Time-Strip**, custom `TimePicker`, and opt-in silent Android notifications (`AlarmManager.setWindow`) respecting Quiet Hours and lock-screen privacy. |
+| **No-Penalty Choices** | `Done`, `Undo`, `Restore`, `Not today`, `Reschedule`, `Fresh start`, and `Rest day` — red is banned from task status and deferred work. |
+| **Optional, Decoupled Rewards** | Read-only `RewardEngine` (`Off` / `Minimal` text-only / `Light` points + 5 calm Effort Badges) with idempotent step accrual and 1-tap **Calm Mode**. |
+| **Sensory & Accessibility Controls** | Light, Dark, High-Contrast, and Calm Mode themes; optional Dynamic Color (off by default); Reduced Motion honoring system settings; sound & haptics off by default; bundled **Atkinson Hyperlegible Next** font with `Roboto` toggle. |
+| **Offline-First Privacy** | Atomic local JSON storage with preview, clipboard copy, save-to-file export, and 1-tap local wipe. Zero network permissions, zero ads, and zero social features. |
+
+**Deliberately excluded:** punitive streaks, lost progress, random rewards, loot boxes, leaderboards, ads, and monetary rewards.
+
+## Preview
+
+Headlessly rendered via Robolectric + Compose (`18/18` passing screens in [screenshots/REPORT.md](./screenshots/REPORT.md) — zero emulator required):
+
+| Today (Quiet Light) | Today (Deep Pine-Slate Dark) | One-Thing Focus | Task Detail & Breakdown |
+| :---: | :---: | :---: | :---: |
+| <img src="./screenshots/promo/promo_01_today_light.png" alt="Today screen in Quiet Wayfinder Light theme" width="210" /> | <img src="./screenshots/promo/promo_02_today_dark.png" alt="Today screen in Deep Pine-Slate Dark theme" width="210" /> | <img src="./screenshots/promo/promo_03_one_thing_focus.png" alt="One-Thing-at-a-Time focus mode" width="210" /> | <img src="./screenshots/promo/promo_04_task_detail.png" alt="Task detail and subtask breakdown screen" width="210" /> |
+
+<details>
+<summary><strong>More screens (Routines, Effort Progress, Rest Day, Sensory Settings)</strong></summary>
+
+<br />
+
+| Routines & Plan B | Optional Effort & Progress | Shame-Free Rest Day | Sensory & Accessibility Settings |
+| :---: | :---: | :---: | :---: |
+| <img src="./screenshots/promo/promo_05_routines_plan_b.png" alt="Repeatable routines and Plan B screen" width="210" /> | <img src="./screenshots/promo/promo_06_progress_effort.png" alt="Optional effort and progress screen" width="210" /> | <img src="./screenshots/promo/promo_07_rest_day.png" alt="Shame-free rest day screen" width="210" /> | <img src="./screenshots/promo/promo_08_settings_sensory.png" alt="Sensory and accessibility settings screen" width="210" /> |
+
+Verification captures (High-Contrast Light/Dark, Calm Mode 3-tab bar, 1.5x/2.0x font scale, RTL, Welcome Back low-energy cap, Quick Capture sheet, I'm Stuck sheet, and tablet `NavigationRail`) live in [`screenshots/verify/`](./screenshots/verify/).
+
+</details>
+
+## Architecture
+
+Core task tracking works cleanly with rewards turned completely off. `RewardEngine` only reads immutable `EffortEvent` history and never mutates tasks.
+
+```mermaid
+flowchart LR
+    UI["Compose UI (7 Screens)"] --> VM["TaskTrackerViewModel"]
+    VM --> CTRL["TaskTrackerController"]
+    CTRL --> MODEL["Domain Models (Models.kt)"]
+    CTRL --> STORE["LocalJsonAppStore (Atomic JSON)"]
+    CTRL --> REM["AndroidReminderScheduler"]
+    MODEL --> REWARD["RewardEngine (Read-Only)"]
+    REWARD --> UI
+```
+
+| Layer | Key File(s) | Responsibility |
+| :--- | :--- | :--- |
+| **Domain** | `domain/model/Models.kt` | Tasks, subtasks, routines, schedules, energy check-ins, effort events, and sensory settings |
+| **Data** | `data/LocalAppStore.kt` | Offline atomic JSON persistence behind `AppStateStore`, with export and full local delete |
+| **Rewards** | `rewards/RewardEngine.kt` | Read-only interpreter of `EffortEvent` history (`OFF` / `MINIMAL` / `LIGHT`), idempotent per day/entity |
+| **Notifications** | `notifications/ReminderManager.kt` | Opt-in silent notification channels (`task_reminders`, `routine_reminders`) honoring Quiet Hours & Rest Days |
+| **UI & Theme** | `ui/TaskTrackerApp.kt`, `ui/screens/`, `ui/theme/` | 7 adaptive Material 3 screens, **Proportional Time-Strip**, Quiet Wayfinder tokens, and `Atkinson Hyperlegible Next` |
+
+## Tech Stack
+
+| Component | Version / Detail |
+| :--- | :--- |
+| **Platform** | Native Android (`minSdk = 26`, `compileSdk = 37`, `targetSdk = 37`) |
+| **Language** | Kotlin `2.5.0` |
+| **Build System** | Gradle `9.9.3`, Android Gradle Plugin `9.5.3` |
+| **UI Toolkit** | Jetpack Compose (`compose-bom:2026.09.00`), Material 3, Window Size Classes |
+| **Typography** | Bundled `Atkinson Hyperlegible Next` (Regular/Medium/SemiBold/Bold) + system `Roboto` toggle |
+| **Persistence** | Local atomic JSON via `kotlinx.serialization` `1.11.0` |
+| **Testing** | JUnit `4.13.2`, Robolectric `4.18.1`, `kotlinx-coroutines-test` `1.11.0` |
+
+## Quick Start
 
 ### Prerequisites
 
-- Git, JDK 21, and Android SDK (platform `android-37.0` and build tools).
-- Set `sdk.dir` in `local.properties` (or `ANDROID_HOME` in your environment).
+- **Git**, **JDK 21**, and **Android SDK** (platform `android-37.0` and build tools).
+- Set `sdk.dir` in `local.properties` (kept gitignored) or export `ANDROID_HOME`.
 
-### Setup, build, and test
+### Clone, Test & Build
 
 ```bash
-git clone <repository-url>
-cd audhd-gamified-task-tracker
+git clone https://github.com/Otterdays/ANDROID-audhd-gamified-task-tracker.git
+cd ANDROID-audhd-gamified-task-tracker
 ./gradlew testDebugUnitTest
 ./gradlew assembleDebug
 ```
 
-Run a single unit test class:
+### Common Commands
 
-```bash
-./gradlew testDebugUnitTest --tests "app.audhd.tasktracker.rewards.RewardEngineTest"
-```
+| Task | Command |
+| :--- | :--- |
+| **Run unit tests** | `./gradlew testDebugUnitTest` |
+| **Run reward engine tests only** | `./gradlew testDebugUnitTest --tests "app.audhd.tasktracker.rewards.RewardEngineTest"` |
+| **Build debug APK** | `./gradlew assembleDebug` |
+| **Render all 18 headless screenshots** | `./tools/render_screenshots.sh` |
+| **Render promo suite only** | `./tools/render_screenshots.sh --suite promo` |
+| **Filter verification screenshots** | `./tools/render_screenshots.sh --suite verify --filter font_scale` |
 
-Render headless promotion and visual-verification screenshots (zero emulator required):
+Generated PNGs, an offline visual review gallery ([screenshots/index.html](./screenshots/index.html)), and a Markdown report ([screenshots/REPORT.md](./screenshots/REPORT.md)) are written to `screenshots/` (see [tools/README.md](./tools/README.md)).
 
-```bash
-./tools/render_screenshots.sh
-./tools/render_screenshots.sh --suite promo
-./tools/render_screenshots.sh --suite verify --filter font_scale
-```
+## Privacy and Guardrails
 
-Generated PNGs, an offline visual review gallery (`screenshots/index.html`), and a Markdown check table (`screenshots/REPORT.md`) are written to `screenshots/` (see [tools/README.md](tools/README.md)).
+- **Zero network permissions:** `app/src/main/AndroidManifest.xml` declares only `POST_NOTIFICATIONS` (requested at runtime solely when you opt into reminders) and sets `android:allowBackup="false"`.
+- **No shaming copy:** avoids words like `"overdue"`, `"missed"`, `"failed"`, `"behind"`, or `"catch up"` in favor of literal, neutral language (`"Scheduled time passed"`, `"Not today"`, `"Welcome back. No catch-up needed."`).
+- **Accessibility targets:** designed toward WCAG 2.2 AA and Android accessibility best practices (TalkBack `customActions`, Switch Access, Voice Access, keyboard navigation, `>=48dp` targets, non-truncating 200% font scaling, RTL). Note: **not yet validated** on physical devices or with neurodivergent users, so no formal conformance claim is made.
 
-### Reading order
-
-1. [Product record](PRODUCT.md): locked platform/stack, target users, positioning, and hard guardrails.
-2. [Design system seed](DESIGN.md): **Quiet Wayfinder Timetable** visual world, color rules, typography, layout, elevation, and shapes.
-3. [Project brief](docs/00-project-brief.md): problem, users, MVP scope, success measures.
-4. [Research sources](docs/01-research-sources.md): what each source supports and its limits.
-5. [Design principles](docs/02-neurodivergent-design-principles.md)
-6. [Gamification and rewards](docs/03-gamification-and-reward-system.md): includes copy, streak, and notification rules.
-7. [Accessibility and sensory design](docs/04-accessibility-and-sensory-design.md)
-8. [Android design and platform notes](docs/05-android-design-and-platform-notes.md)
-9. [Product requirements](docs/06-product-requirements.md): numbered requirements and MVP acceptance criteria.
-10. [Safety, privacy, and ethics](docs/07-safety-privacy-ethics.md)
-11. [Open questions and validation](docs/08-open-questions-and-validation.md)
-12. [Design language and UI specification](docs/09-design-language-and-ui-spec.md): Material 3 tokens, Proportional Time-Strip, component specs, and screen blueprints.
-
-### Next steps
-
-- Verify trademark and Google Play availability for the provisional name **Waymark**.
-- Run emulator/device visual checks (Light, Dark, High-Contrast, Calm Mode, `font_scale` 1.3x–2.0x) and refresh [DESIGN.md](DESIGN.md) from seed mode to scan mode.
-- Write a plain-language privacy policy and an honest Accessibility Statement / test plan.
-- Run the 12-item accessibility testing matrix (TalkBack, Switch Access, keyboard, Voice Access, 200% font scale, contrast, Remove Animations, RTL, Accessibility Scanner, Compose UI/semantics tests).
-- Co-design and validate wording, rewards (`Light` vs `Minimal` vs `Off`), Proportional Time-Strip, and sensory settings with neurodivergent users.
-
-## Technical details
-
-### Stack
-
-- **Platform:** native Android (`minSdk = 26`, `compileSdk = 37`, `targetSdk = 37`).
-- **Build:** Gradle `9.9.3`, Android Gradle Plugin `9.5.3`, Kotlin `2.5.0`.
-- **UI:** Jetpack Compose (`compose-bom:2026.09.00`), Material 3, bundled `Atkinson Hyperlegible Next` font (with system `Roboto` toggle).
-- **Storage:** local-first atomic JSON file (`LocalJsonAppStore` via `kotlinx.serialization`, behind `AppStateStore` interface; Room migration remains an option later).
-- **Notifications:** opt-in silent-by-default Android Notification Channels (`task_reminders`, `routine_reminders`) scheduled via `AlarmManager.setWindow`, requesting `POST_NOTIFICATIONS` only when enabled by the user.
-- **Network:** none (`AndroidManifest.xml` declares zero network permissions).
-
-### Architecture
-
-- **Domain:** `Models.kt` — tasks, subtasks, routines, schedules, opt-in reminder flags, energy check-ins, effort events, and sensory settings.
-- **Data:** `LocalJsonAppStore` behind `AppStateStore` — atomic offline persistence with JSON export and full delete; optional sync remains post-MVP.
-- **Reward layer:** `RewardEngine` — read-only interpreter of `EffortEvent` history (`OFF` / `MINIMAL` / `LIGHT`), never mutates tasks, idempotent per day/entity.
-- **Notifications:** `AndroidReminderScheduler` + `ReminderReceiver` — silent-by-default opt-in reminders honoring Quiet Hours, Rest Days, DND, and lock-screen privacy.
-- **UI & State:** `TaskTrackerViewModel` + `TaskTrackerController` + 7 adaptive Compose Material 3 screens.
-
-### Quality targets
-
-- WCAG 2.2 AA and Android accessibility practices (not tested, so no conformance claim).
-- TalkBack, Switch Access, keyboard, font scaling, and reduced-motion support.
-- No clinical claims. Research on this kind of intervention is mixed and often low-certainty.
-
-### File layout
+## Project Structure
 
 ```text
-.
-├── README.md
-├── CLAUDE.md
-├── PRODUCT.md
-├── DESIGN.md
-├── .gitignore
-├── settings.gradle.kts
-├── build.gradle.kts
-├── gradle.properties
-├── gradlew
-├── gradle/
-│   ├── libs.versions.toml
-│   └── wrapper/
+ANDROID-audhd-gamified-task-tracker/
 ├── app/
-│   ├── build.gradle.kts
-│   └── src/
-│       ├── main/
-│       │   ├── AndroidManifest.xml
-│       │   ├── java/app/audhd/tasktracker/
-│       │   │   ├── MainActivity.kt
-│       │   │   ├── data/LocalAppStore.kt
-│       │   │   ├── domain/model/Models.kt
-│       │   │   ├── notifications/ReminderManager.kt
-│       │   │   ├── rewards/RewardEngine.kt
-│       │   │   └── ui/
-│       │   │       ├── TaskTrackerApp.kt
-│       │   │       ├── TaskTrackerViewModel.kt
-│       │   │       ├── components/TimeStrip.kt
-│       │   │       ├── screens/
-│       │   │       └── theme/
-│       │   └── res/
-│       └── test/java/app/audhd/tasktracker/
-│           ├── rewards/RewardEngineTest.kt
-│           ├── screenshots/WaymarkScreenshotRendererTest.kt
-│           └── ui/TaskTrackerControllerTest.kt
-├── tools/
-│   ├── README.md
-│   ├── render_screenshots.sh
-│   └── build_gallery.py
+│   ├── src/
+│   │   ├── main/
+│   │   │   ├── java/app/audhd/tasktracker/
+│   │   │   │   ├── data/LocalAppStore.kt                # Atomic offline JSON store & export
+│   │   │   │   ├── domain/model/Models.kt               # Core domain & sensory settings models
+│   │   │   │   ├── notifications/ReminderManager.kt     # Silent opt-in AlarmManager reminders
+│   │   │   │   ├── rewards/RewardEngine.kt              # Decoupled read-only reward interpreter
+│   │   │   │   ├── ui/
+│   │   │   │   │   ├── components/TimeStrip.kt          # Proportional Time-Strip component
+│   │   │   │   │   ├── screens/                         # 7 Compose screens & sheets
+│   │   │   │   │   ├── theme/                           # Quiet Wayfinder Color/Type/Shape/Theme
+│   │   │   │   │   ├── TaskTrackerApp.kt                # Root adaptive scaffold & navigation
+│   │   │   │   │   └── TaskTrackerViewModel.kt          # State holder & controller
+│   │   │   │   └── MainActivity.kt                      # Edge-to-edge launcher activity
+│   │   │   ├── res/                                     # Bundled fonts, launcher icons, strings
+│   │   │   └── AndroidManifest.xml                      # Offline-first manifest (no network perms)
+│   │   └── test/java/app/audhd/tasktracker/
+│   │       ├── rewards/RewardEngineTest.kt              # Reward idempotency & mode tests
+│   │       ├── screenshots/WaymarkScreenshotRendererTest.kt # Headless screenshot renderer
+│   │       └── ui/TaskTrackerControllerTest.kt          # Controller & state transition tests
+│   ├── build.gradle.kts                                 # App module Gradle configuration
+│   └── proguard-rules.pro                               # Release shrinking rules
+├── assets/
+│   └── hero-banner.svg                                  # GitHub-safe Quiet Wayfinder hero banner
+├── docs/                                                # Research, specs, ethics & UI design docs
+├── gradle/
+│   ├── wrapper/                                         # Gradle wrapper jar & properties
+│   └── libs.versions.toml                               # Dependency version catalog
 ├── screenshots/
-│   ├── promo/
-│   ├── verify/
-│   ├── index.html
-│   ├── manifest.json
-│   └── REPORT.md
-├── .impeccable/
-│   └── surfaces/
-│       └── today.md
-└── docs/
-    ├── 00-project-brief.md
-    ├── 01-research-sources.md
-    ├── 02-neurodivergent-design-principles.md
-    ├── 03-gamification-and-reward-system.md
-    ├── 04-accessibility-and-sensory-design.md
-    ├── 05-android-design-and-platform-notes.md
-    ├── 06-product-requirements.md
-    ├── 07-safety-privacy-ethics.md
-    ├── 08-open-questions-and-validation.md
-    └── 09-design-language-and-ui-spec.md
+│   ├── promo/                                           # 8 promotional screen captures
+│   ├── verify/                                          # 10 accessibility & layout checks
+│   ├── index.html                                       # Offline review gallery
+│   ├── manifest.json                                    # Capture metadata manifest
+│   └── REPORT.md                                        # Pass/warn/fail screenshot summary
+├── tools/
+│   ├── build_gallery.py                                 # HTML & Markdown gallery builder
+│   ├── README.md                                        # Screenshot tool documentation
+│   └── render_screenshots.sh                            # Headless capture runner
+├── build.gradle.kts                                     # Root Gradle build script
+├── CLAUDE.md                                            # Repository working rules & doc guide
+├── DESIGN.md                                            # Quiet Wayfinder design system seed
+├── gradle.properties                                    # Gradle daemon & AndroidX settings
+├── gradlew                                              # Unix Gradle wrapper script
+├── gradlew.bat                                          # Windows Gradle wrapper script
+├── PRODUCT.md                                           # Locked product scope & guardrails
+├── README.md                                            # This document
+└── settings.gradle.kts                                  # Gradle project & module settings
 ```
+
+## Documentation
+
+Recommended reading order for contributors and reviewers:
+
+1. [PRODUCT.md](./PRODUCT.md) — locked platform/stack, target users, positioning, and hard guardrails.
+2. [DESIGN.md](./DESIGN.md) — **Quiet Wayfinder Timetable** visual world, color rules, typography, and layout.
+3. [docs/00-project-brief.md](./docs/00-project-brief.md) — problem, users, MVP scope, and success measures.
+4. [docs/01-research-sources.md](./docs/01-research-sources.md) — cited sources and their evidence limits.
+5. [docs/02-neurodivergent-design-principles.md](./docs/02-neurodivergent-design-principles.md) — core design principles.
+6. [docs/03-gamification-and-reward-system.md](./docs/03-gamification-and-reward-system.md) — copy, streak, and notification rules.
+7. [docs/04-accessibility-and-sensory-design.md](./docs/04-accessibility-and-sensory-design.md) — sensory floor and assistive tech targets.
+8. [docs/05-android-design-and-platform-notes.md](./docs/05-android-design-and-platform-notes.md) — Material 3 and Android platform notes.
+9. [docs/06-product-requirements.md](./docs/06-product-requirements.md) — numbered requirements and MVP acceptance criteria.
+10. [docs/07-safety-privacy-ethics.md](./docs/07-safety-privacy-ethics.md) — safety, privacy, and ethical boundaries.
+11. [docs/08-open-questions-and-validation.md](./docs/08-open-questions-and-validation.md) — open questions and MVP validation plan.
+12. [docs/09-design-language-and-ui-spec.md](./docs/09-design-language-and-ui-spec.md) — tokens, Proportional Time-Strip, and screen blueprints.
+
+---
+
+<div align="center">
+
+<sub>Built for calm, dignified daily task tracking &nbsp;·&nbsp; <a href="#waymark">Back to top ↑</a></sub>
+
+</div>
